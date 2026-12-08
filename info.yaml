@@ -4,7 +4,7 @@ project:
   author:       "Supertiger576"      # Your name
   discord:      "supertiger576"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "A game of checkers that can be played between two people on an asic chip."      # One line description of what your project does
-  language:     "SystemVerilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
   clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
 
   # How many tiles your design occupies? A single tile is about 340x160 uM.
@@ -15,11 +15,11 @@ project:
   
   # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
   source_files:
-    - "project.sv"
-    - "vga_out.sv"
-    - "board.sv"
-    - "moves.sv"
-    - "accept.sv"
+    - "project.v"
+    - "vga_out.v"
+    - "board.v"
+    - "moves.v"
+    - "accept.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
