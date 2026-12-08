@@ -13,7 +13,13 @@ Explain how your project works
 
 ## How to test
 
-Explain how to use your project
+Inputs: 
+ui_in 0 is Left
+ui_in 1 is Right
+ui_in 2 is Up
+ui_in 3 is Down
+ui_in 4 is Select Piece
+ui_in 5 is Select Location To Move To 
 
 ## External hardware
 
