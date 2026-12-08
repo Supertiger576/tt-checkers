@@ -35,7 +35,8 @@ module tt_um_checkers #(
   wire king;
 
 
-  wire [7:0] pos[0:1];
+  wire [7:0] pos [0:1];
+  
   board board_setup(
       .clk(clk),
       .rst_n(rst_n),
