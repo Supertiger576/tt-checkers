@@ -17,6 +17,8 @@ module board #(
     output reg [2:0] turn,
     input wire king,
     output reg [2:0] board [7:0][7:0]
+
+
 );
 
 
