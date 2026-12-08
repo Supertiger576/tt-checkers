@@ -26,7 +26,7 @@ module tt_um_checkers #(
   reg [1:0] r;
   reg [1:0] g;
   reg [1:0] b;
-  reg [2:0] board_new [7:0][7:0];  
+  reg [2:0][7:0][7:0] board_new;  
   wire valid_move;
   reg [7:0] empty_it [0:1];
   reg [7:0] empty_this [0:1];
