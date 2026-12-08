@@ -1,11 +1,15 @@
-/*
- * Copyright (c) 2024 Your Name
- * SPDX-License-Identifier: Apache-2.0
- */
-
 `default_nettype none
 
-module tt_um_example (
+module tt_um_checkers #(
+  parameter [2:0] black = 3'b001, 
+  parameter [2:0] k_black = 3'b010, 
+  parameter [2:0] red = 3'b011,
+  parameter [2:0] k_red = 3'b100, 
+  parameter [2:0] empty = 3'b000,
+  parameter H_DISPLAY       = 640,
+  parameter V_DISPLAY       = 480
+
+)(
     input  wire [7:0] ui_in,    // Dedicated inputs
     output wire [7:0] uo_out,   // Dedicated outputs
     input  wire [7:0] uio_in,   // IOs: Input path
@@ -15,13 +19,103 @@ module tt_um_example (
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
+  wire hsync;
+  wire vsync;
+  wire [9:0] pix_x;
+  wire [9:0] pix_y;
+  reg [1:0] r;
+  reg [1:0] g;
+  reg [1:0] b;
+  reg [2:0] board_new [7:0][7:0];  
+  wire valid_move;
+  reg [7:0] empty_it [0:1];
+  reg [7:0] empty_this [0:1];
+  wire [2:0] turn;
 
-  // All output pins must be assigned. If not used, assign to 0.
-  assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
-  assign uio_out = 0;
-  assign uio_oe  = 0;
+  wire king;
 
-  // List all unused inputs to prevent warnings
-  wire _unused = &{ena, clk, rst_n, 1'b0};
+
+  wire [7:0] pos[0:1];
+  board board_setup(
+      .clk(clk),
+      .rst_n(rst_n),
+      .valid_move(valid_move),
+      .board(board_new),
+      .turn(turn),
+      .king(king),
+      .pos(pos),
+      .empty_it(empty_it),
+      .empty_this(empty_this)
+  );
+  vga_out hvsync(
+    .clk(clk),
+    .rst_n(rst_n),
+    .hsync(hsync),
+    .vsync(vsync),
+    .pix_x(pix_x),
+    .pix_y(pix_y)
+  );
+  moves turns(
+    .clk(clk),
+    .rst_n(rst_n),
+    .ui_in(ui_in),
+    .pos(pos),
+    .board(board_new),
+    .valid_move_2(valid_move),
+    .prev_pos(empty_it),
+    .turn(turn),
+    .king(king),
+    .empty_this(empty_this)
+    );
+
+reg signed [2:0] index;
+always @(*) begin
+    r  = 2'b01;
+    g = 2'b01;
+    b  = 2'b01;
+    index = board_new[(pix_y - 40) / 50][(pix_x - 40) / 50];
+    if (pix_x < H_DISPLAY && pix_y < V_DISPLAY) begin
+      if(pix_x>=40&&pix_x<440&&pix_y>=43&&pix_y<440) begin
+        r  = 2'b01;
+        g = 2'b01;
+        b  = 2'b01;
+      
+      if ((pix_x>=80)&
+      (pix_x - 40) % 50 < 3 ||
+      (pix_y - 40) % 50 < 3) begin
+          r   = 2'b11;
+          g = 2'b01;
+          b  = 2'b01;
+      
+      end 
+        if (((pix_x - 40) % 50 - 25) * ((pix_x - 40) % 50 - 25) + ((pix_y - 40) % 50 - 25) *((pix_y - 40) % 50 - 25) <= 225) begin
+          if((index == black)|| (index == k_black)) begin
+            r = 2'b00;
+            g = 2'b00;
+            b = 2'b00;
+          end else
+            if((index==red)||(index == k_red)) begin
+              r = 2'b11;
+              g = 2'b00;
+              b = 2'b00;
+            end 
+          if((index == k_black)||(index == k_red)) begin
+            b = 2'b10;
+          end 
+
+    if ((((pix_x - 40) / 50) == {2'b00, pos[0]}) &&
+        (((pix_y - 40) / 50) == {2'b00, pos[1]})) begin
+        g = 2'b11;
+    end
+        end 
+    end
+
+      end 
+    end 
+    
+
+  assign uo_out = {hsync, b[0], g[0], r[0], vsync, b[1], g[1], r[1]};
+
+
 
 endmodule
