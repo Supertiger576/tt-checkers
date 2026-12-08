@@ -19,7 +19,7 @@ module accept #(
 wire signed [8:0] diff0 = (new_pos[0] - pos[0]);
 wire signed [8:0] diff1 = (new_pos[1] - pos[1]);
 
-always_latch@(*) begin
+always@(*) begin
   valid_move = 1'b0;
   if (((diff0 == 1) || (diff0 == -1))&&(((diff1 == 1) || (diff1 == -1)))) begin
     if((board[new_pos[1]][new_pos[0]] == empty)) begin
