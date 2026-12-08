@@ -15,11 +15,11 @@ project:
   
   # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
   source_files:
-    - "project.v"
-    - "vga_out.v"
-    - "board.v"
-    - "moves.v"
-    - "accept.v"
+    - "project.sv"
+    - "vga_out.sv"
+    - "board.sv"
+    - "moves.sv"
+    - "accept.sv"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
