@@ -20,8 +20,8 @@ module accept #(
   wire signed [8:0] diff0 = (new_pos[0] - pos[0]);
   wire signed [8:0] diff1 = (new_pos[1] - pos[1]);
 
-  wire [2:0] pos [0:1];
-  wire [2:0] new_pos [0:1];
+  wire [7:0] pos [0:1];
+  wire [7:0] new_pos [0:1];
 
   assign pos[0] = pos_flat[7:0];
   assign pos[1] = pos_flat[15:8];
