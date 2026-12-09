@@ -12,7 +12,7 @@ module accept #(
     input wire [7:0] new_pos [0:1],
     input wire [2:0] turn, 
     output reg valid_move,
-    output wire king, 
+    output reg king, 
     output reg [7:0] empty_this [0:1]
 
 );
