@@ -5,15 +5,24 @@ module moves #(
     input  wire       rst_n,     // reset_n - low to reset
     input wire [191:0] board,
     input wire [2:0] turn,
-    output reg [7:0] pos[0:1],
+    output reg [15:0] pos_flat,
     output reg valid_move_2,
-    output reg [7:0] prev_pos [0:1],
-    output reg [7:0] empty_this [0:1],
+    output wire [15:0] prev_pos_flat,
+    output reg [15:0] empty_this,
     output wire king
 
 
 );
 reg [7:0] prev_in;
+assign pos_flat = {pos[1], pos[0]};
+assign prev_pos_flat = {prev_pos[1], prev_pos[0]};
+reg [7:0] pos [0:1];
+reg [7:0] prev_pos [0:1];
+
+// Pack the unpacked arrays into output vectors
+assign pos_flat = {pos[1], pos[0]};
+assign prev_pos_flat = {prev_pos[1], prev_pos[0]};
+
 wire valid_move;
   reg [2:0] board_new [7:0][7:0];  
 genvar i, j;
@@ -28,8 +37,8 @@ endgenerate
 accept truth(
     .clk(clk),
     .rst_n(rst_n),
-    .pos(prev_pos),
-    .new_pos(pos),
+    .pos_flat(prev_pos_flat),
+    .new_pos_flat(pos_flat),
     .board_flat(board),
     .valid_move(valid_move),
     .king(king),
