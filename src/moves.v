@@ -49,8 +49,8 @@ always@(posedge clk or negedge rst_n) begin
     pos[1] <= 8'd0;
     prev_in <= 8'd8;
     valid_move_2 <= 1'b0;
-    prev_pos[0] <= 8'd0;
-    prev_pos[1] <= 8'd0;
+  prev_pos[0] <= 8'hFF;
+  prev_pos[1] <= 8'hFF;
 
 
   end else if ((ui_in == 8'd16)&&(board_new[pos[1]][pos[0]]!=3'b000)) begin
