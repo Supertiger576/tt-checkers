@@ -7,7 +7,7 @@ module accept #(
 )(
     input  wire       clk,      // clock
     input  wire       rst_n,     // reset_n - low to reset
-    input reg [2:0][7:0][7:0] board,
+    input reg [7:0][7:0][2:0] board,
     input wire [7:0][0:1] pos,
     input wire [7:0][0:1] new_pos,
     input reg [2:0] turn, 
