@@ -43,8 +43,10 @@ module accept #(
       end
   endgenerate
 
-always@(*) begin
-  valid_move = 1'b0;
+always @(*) begin
+    valid_move = 1'b0;
+    king = 1'b0;
+    empty_this = 16'd0;
   if (((diff0 == 1) || (diff0 == -1))&&(((diff1 == 1) || (diff1 == -1)))) begin
     if((board[new_pos[1]][new_pos[0]] == empty)) begin
       if((turn == black)&&(board[pos[1]][pos[0]] ==black || (board[pos[1]][pos[0]]==k_black))) begin
@@ -77,35 +79,35 @@ always@(*) begin
           if((pos[1]<new_pos[1])&&((board[(new_pos[1]+pos[1])/2][(new_pos[0]+pos[0])/2] == k_red)||(board[((new_pos[1]+pos[1])/2)][(new_pos[0]+pos[0])/2] == red))) begin
             valid_move = 1'b1;
             king = 1'b0;
-            empty_this[7:0] <= (new_pos[0]+pos[0])/2;
-            empty_this[15:8] <= (new_pos[1]+pos[1])/2;
+            empty_this[7:0] = (new_pos[0]+pos[0])/2;
+            empty_this[15:8] = (new_pos[1]+pos[1])/2;
           end 
         end else if (((board[(new_pos[1]+pos[1])/2][(new_pos[0]+pos[0])/2] == k_red))||((board[(new_pos[1]+pos[1])/2][(new_pos[0]+pos[0])/2])==red)) begin
             valid_move = 1'b1;
             king = 1'b1;
-            empty_this[7:0] <= (new_pos[0]+pos[0])/2;
-            empty_this[15:8] <= (new_pos[1]+pos[1])/2;
+            empty_this[7:0] = (new_pos[0]+pos[0])/2;
+            empty_this[15:8] = (new_pos[1]+pos[1])/2;
         end 
       end else if ((turn == red)&&(board[pos[1]][pos[0]] == red || (board[pos[1]][pos[0]]==k_red))) begin
         if(board[pos[1]][pos[0]]!=k_red) begin
           if((pos[1]>new_pos[1])&&(board[(new_pos[1]+pos[1])/2][(new_pos[0]+pos[0])/2] == k_black)||(board[(new_pos[1]+pos[1])/2][(new_pos[0]+pos[0])/2] == black)) begin
             valid_move = 1'b1;
             king = 1'b0;
-            empty_this[7:0] <= (new_pos[0]+pos[0])/2;
-            empty_this[15:8] <= (new_pos[1]+pos[1])/2;
+            empty_this[7:0] = (new_pos[0]+pos[0])/2;
+            empty_this[15:8] = (new_pos[1]+pos[1])/2;
           end 
         end else if ((board[(new_pos[1]+pos[1])/2][(new_pos[0]+pos[0])/2] == k_black)||board[(new_pos[1]+pos[1])/2][(new_pos[0]+pos[0])/2] == black) begin
             valid_move = 1'b1;
             king = 1'b1;
-            empty_this[7:0] <= (new_pos[0]+pos[0])/2;
-            empty_this[15:8] <= (new_pos[1]+pos[1])/2;
+            empty_this[7:0] = (new_pos[0]+pos[0])/2;
+            empty_this[15:8] = (new_pos[1]+pos[1])/2;
         end 
       end 
     end 
   end else begin
     valid_move = 1'b0;
-    empty_this[7:0] <= 0;
-    empty_this[15:8] <= 0;
+    empty_this[7:0] = 0;
+    empty_this[15:8] = 0;
   end 
 end 
 always@(posedge clk or negedge rst_n) begin
