@@ -8,15 +8,15 @@ module board #(
   parameter [2:0] empty = 3'b000
 
 )(
-    input  wire       clk,      // clock
-    input  wire       rst_n,     // reset_n - low to reset
-  input reg [1:0][7:0] pos,
-    input reg valid_move,
-    input reg [1:0][7:0]  empty_it,
-    input reg [1:0][7:0] empty_this,
-    output reg [2:0] turn,
-    input wire king,
-    output reg [7:0][7:0][2:0] board 
+  input  wire       clk,      // clock
+  input  wire       rst_n,     // reset_n - low to reset
+  input reg [7:0] pos [1:0],
+  input reg valid_move,
+  input reg [7:0]  empty_it [1:0],
+  input reg [7:0] empty_this [1:0],
+  output reg [2:0] turn,
+  input wire king,
+  output reg [2:0] board [7:0][7:0]
 
 
 );
