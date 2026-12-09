@@ -5,10 +5,10 @@ module moves #(
     input  wire       rst_n,     // reset_n - low to reset
     input wire [191:0] board,
     input wire [2:0] turn,
-    output reg [15:0] pos_flat,
+    output wire [15:0] pos_flat,
     output reg valid_move_2,
     output wire [15:0] prev_pos_flat,
-    output reg [15:0] empty_this,
+    output wire [15:0] empty_this,
     output wire king
 
 
