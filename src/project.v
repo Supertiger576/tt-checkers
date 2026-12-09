@@ -28,14 +28,22 @@ module tt_um_checkers #(
   reg [1:0] b;
   reg [2:0] board_new [7:0][7:0];  
   wire valid_move;
+  reg [15:0] empty_it_flat;
+  reg [15:0] empty_this_flat;
   reg [7:0] empty_it [0:1];
   reg [7:0] empty_this [0:1];
+  assign empty_it[1] = empty_it_flat[15:8];
+  assign empty_it[0] = empty_it_flat[7:0];
+  assign empty_this[1] = empty_this_flat[15:8];
+  assign empty_this[0] = empty_this_flat[7:0];
   wire [2:0] turn;
   wire king;
-  wire [7:0] pos [0:1];
+  wire [15:0] pos_flat;
   reg [191:0] board_flat;
 
-
+  reg [7:0] pos [0:1];
+  assign pos[1] = pos_flat[15:8];
+  assign pos[0] = pos_flat[7:0];
 
   board board_setup(
       .clk(clk),
@@ -44,9 +52,9 @@ module tt_um_checkers #(
       .board_flat(board_flat),
       .turn(turn),
       .king(king),
-      .pos(pos),
-      .empty_it(empty_it),
-      .empty_this(empty_this)
+      .pos_flat(pos_flat),
+      .empty_it_flat(empty_it_flat),
+      .empty_this_flat(empty_this_flat)
   );
 
   genvar i, j;
@@ -71,13 +79,13 @@ module tt_um_checkers #(
     .clk(clk),
     .rst_n(rst_n),
     .ui_in(ui_in),
-    .pos(pos),
+    .pos_flat(pos_flat),
     .board(board_flat),
     .valid_move_2(valid_move),
-    .prev_pos(empty_it),
+    .prev_pos_flat(empty_it_flat),
     .turn(turn),
     .king(king),
-    .empty_this(empty_this)
+    .empty_this(empty_this_flat)
     );
 
 reg signed [2:0] index;
