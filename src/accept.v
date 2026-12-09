@@ -30,7 +30,7 @@ module accept #(
   assign new_pos[1] = new_pos_flat[15:8];
 
 
-  reg [2:0] board [7:0][7:0];  
+  wire [2:0] board [7:0][7:0];  
 
 
   genvar i, j;
