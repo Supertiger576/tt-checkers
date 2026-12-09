@@ -63,27 +63,27 @@ integer j;
       end
     end else begin
       if (valid_move) begin
-        if (empty_it !== 1'bz) begin 
+        if ((empty_it[1] < 8'd8) && (empty_it[0] < 8'd8)) begin 
           board[empty_it[1][2:0]][empty_it[0][2:0]] <= empty;
         end 
-        if (empty_this !== 1'bz) begin 
+        if ((empty_it[1] < 8'd8) && (empty_it[0] < 8'd8)) begin 
           board[empty_this[1][2:0]][empty_this[0][2:0]] <= empty;
         end 
         if(turn==red) begin
-          if(((king)&&(pos!== 1'bz))||(pos[1] == 0)) begin
+          if(((king)&&((pos[1] < 8'd8) && (pos[0] < 8'd8)))||(pos[1] == 0)) begin
             board[pos[1][2:0]][pos[0][2:0]] <= k_red;
           end else begin
-            if (pos!== 1'bz) begin 
+            if ((pos[1] < 8'd8) && (pos[0] < 8'd8)) begin 
               board[pos[1][2:0]][pos[0][2:0]] <= red;
             end 
           end 
           turn <= black;
 
         end else if (turn==black) begin
-          if(((king)&&(pos!== 1'bz))||(pos[1]==7)) begin 
+          if(((king)&&((pos[1] < 8'd8) && (pos[0] < 8'd8)))||(pos[1]==7)) begin 
             board[pos[1][2:0]][pos[0][2:0]] <= k_black;
           end else begin
-            if (pos!== 1'bz) begin 
+            if ((pos[1] < 8'd8) && (pos[0] < 8'd8)) begin 
               board[pos[1][2:0]][pos[0][2:0]] <= black;
             end 
           end 
