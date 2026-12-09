@@ -17,7 +17,7 @@ project:
   source_files:
     - "project.v"
     - "vga_out.v"
-    - "board.v"
+    - "boards.v"
     - "moves.v"
     - "accept.v"
 
