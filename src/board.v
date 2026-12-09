@@ -46,38 +46,38 @@ integer j;
       for (i=0; i<8; i++) begin
         for (j=0; j<8; j++) begin
           if ((i+j) % 2 != 0) begin
-            board[i][j] = empty;
+            board[i][j] <= empty;
             if ((i!=4)) begin
               if ((i<3)) begin
-                board[i][j] = black;
+                board[i][j] <= black;
               end else begin
                 if ((i>4)) begin
-                  board[i][j] = red;
+                  board[i][j] <= red;
                 end 
               end
             end
           end else begin
-            board[i][j] = empty;
+            board[i][j] <= empty;
           end
         end 
       end
     end else begin
       if (valid_move) begin
-        board[empty_it[1][2:0]][empty_it[0][2:0]] = empty;
-        board[empty_this[1][2:0]][empty_this[0][2:0]] = empty;
+        board[empty_it[1][2:0]][empty_it[0][2:0]] <= empty;
+        board[empty_this[1][2:0]][empty_this[0][2:0]] <= empty;
         if(turn==red) begin
           if((king)||(pos[1] == 0)) begin
-            board[pos[1][2:0]][pos[0][2:0]] = k_red;
+            board[pos[1][2:0]][pos[0][2:0]] <= k_red;
           end else begin
-            board[pos[1][2:0]][pos[0][2:0]] = red;
+            board[pos[1][2:0]][pos[0][2:0]] <= red;
           end 
           turn <= black;
 
         end else if (turn==black) begin
           if((king)||(pos[1]==7)) begin 
-            board[pos[1][2:0]][pos[0][2:0]] = k_black;
+            board[pos[1][2:0]][pos[0][2:0]] <= k_black;
           end else begin
-            board[pos[1][2:0]][pos[0][2:0]] = black;
+            board[pos[1][2:0]][pos[0][2:0]] <= black;
           end 
           turn <= red;
 
