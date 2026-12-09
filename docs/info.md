@@ -9,7 +9,7 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+My project works by taking different ui_in values as inputs, and then uses them to traverse an array that represents the checkers board.  Through multiple if statements, the possibility of moves and other rules regarding piece locations are checked and confirmed.  
 
 ## How to test
 
