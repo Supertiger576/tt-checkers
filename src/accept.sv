@@ -8,12 +8,12 @@ module accept #(
     input  wire       clk,      // clock
     input  wire       rst_n,     // reset_n - low to reset
     input reg [7:0][7:0][2:0] board,
-    input wire [7:0][0:1] pos,
-    input wire [7:0][0:1] new_pos,
+    input wire [1:0][7:0] pos,
+    input wire [1:0][7:0] new_pos,
     input reg [2:0] turn, 
     output reg valid_move,
     output wire king, 
-    output reg [7:0][0:1] empty_this 
+    output reg [1:0][7:0] empty_this 
 
 );
 wire signed [8:0] diff0 = (new_pos[0] - pos[0]);
