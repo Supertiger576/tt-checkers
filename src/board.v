@@ -10,15 +10,24 @@ module board #(
 )(
     input  wire       clk,      // clock
     input  wire       rst_n,     // reset_n - low to reset
-    input wire [7:0] pos[0:1],
+    input wire [15:0] pos_flat,
     input wire valid_move,
-    input wire [7:0] empty_it [0:1],
-    input wire [7:0] empty_this[0:1],
+    input wire [15:0] empty_it_flat,
+    input wire [15:0] empty_this_flat,
     input wire king,
     output reg [2:0] turn,
     output wire [191:0] board_flat
 
 );
+reg [7:0] pos [0:1];
+assign pos[1] = pos_flat[15:8];
+assign pos[0] = pos_flat[7:0];
+reg [7:0] empty_it [0:1];
+reg [7:0] empty_this [0:1];
+assign empty_it[1] = empty_it_flat[15:8];
+assign empty_it[0] = empty_it_flat[7:0];
+assign empty_this[1] = empty_this_flat[15:8];
+assign empty_this[0] = empty_this_flat[7:0];
 reg [2:0] board [7:0][7:0];
 
 genvar r, c;
