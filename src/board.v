@@ -1,4 +1,4 @@
-`default_nettype none
+
 
 module board #(
   parameter [2:0] black = 3'b001, 
