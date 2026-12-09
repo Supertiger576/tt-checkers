@@ -19,11 +19,11 @@ module board #(
     output wire [191:0] board_flat
 
 );
-  wire [2:0] pos [0:1];
+wire [7:0] pos [0:1];
 assign pos[1] = pos_flat[15:8];
 assign pos[0] = pos_flat[7:0];
-  wire [2:0] empty_it [0:1];
-  wire [2:0] empty_this [0:1];
+wire [7:0] empty_it [0:1];
+wire [7:0] empty_this [0:1];
 assign empty_it[1] = empty_it_flat[15:8];
 assign empty_it[0] = empty_it_flat[7:0];
 assign empty_this[1] = empty_this_flat[15:8];
