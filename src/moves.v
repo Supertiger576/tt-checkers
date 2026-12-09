@@ -13,10 +13,10 @@ module moves #(
 
 
 );
-reg [7:0] pos [0:1];
-reg [7:0] prev_pos [0:1];
+    reg [2:0] pos [0:1];
+    reg [2:0] prev_pos [0:1];
 wire [2:0] board_new [7:0][7:0];
-reg [7:0] prev_in;
+    reg [2:0] prev_in;
 assign pos_flat[15:8] = pos[1];
 assign pos_flat[7:0]  = pos[0];
 assign prev_pos_flat[15:8] = prev_pos[1];
