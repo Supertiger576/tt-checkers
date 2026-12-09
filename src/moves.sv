@@ -3,12 +3,12 @@ module moves #(
     input  wire [7:0] ui_in,    // Dedicated inputs
     input  wire       clk,      // clock
     input  wire       rst_n,     // reset_n - low to reset
-    input reg [7:0][7:0][2:0] board,
+    input reg [2:0] board [7:0][7:0],
     input reg [2:0] turn,
-    output reg [1:0][7:0] pos,
+    output reg [7:0] pos [1:0],
     output reg valid_move_2,
-    output reg [1:0][7:0] prev_pos,
-    output reg [1:0][7:0] empty_this,
+    output reg [7:0] prev_pos [1:0],
+    output reg [7:0] empty_this [1:0],
     output wire king
 
 
