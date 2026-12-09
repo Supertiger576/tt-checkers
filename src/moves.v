@@ -54,8 +54,8 @@ always@(posedge clk or negedge rst_n) begin
 
 
   end else if ((ui_in == 8'd16)&&(board_new[pos[1]][pos[0]]!=3'b000)) begin
-    prev_pos <= pos;
-
+    prev_pos[0] <= pos[0];
+    prev_pos[1] <= pos[1];
     end else begin
       if((ui_in != prev_in)) begin
         prev_in <= ui_in;
