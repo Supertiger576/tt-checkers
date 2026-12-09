@@ -45,7 +45,7 @@ integer j;
       turn <= black;
       for (i=0; i<8; i = i + 1) begin
         for (j=0; j<8; j = j + 1) begin
-          if ((i+j) % 2) begin
+          if (((i+j) % 2) != 0) begin
             board[i][j] <= empty;
             if ((i!=4)) begin
               if ((i<3)) begin
