@@ -112,7 +112,6 @@ always @(*) begin
 end 
 always@(posedge clk or negedge rst_n) begin
   if (!rst_n) begin
-    valid_move = 1'b0;
   end 
 end 
 endmodule
