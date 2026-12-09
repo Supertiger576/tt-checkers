@@ -10,10 +10,10 @@ module board #(
 )(
     input  wire       clk,      // clock
     input  wire       rst_n,     // reset_n - low to reset
-    input reg [7:0] pos[0:1],
-    input reg valid_move,
-    input reg [7:0] empty_it[0:1],
-    input reg [7:0] empty_this[0:1],
+    input wire [7:0] pos[0:1],
+    input wire valid_move,
+    input wire [7:0] empty_it[0:1],
+    input wire [7:0] empty_this[0:1],
     output reg [2:0] turn,
     input wire king,
     output reg [2:0] board [7:0][7:0]
