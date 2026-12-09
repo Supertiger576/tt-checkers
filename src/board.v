@@ -90,7 +90,6 @@ integer j;
           turn <= red;
         end 
   end 
-    end 
-  end 
+    end  
 
 endmodule
