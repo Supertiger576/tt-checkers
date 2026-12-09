@@ -31,23 +31,34 @@ module tt_um_checkers #(
   reg [7:0] empty_it [0:1];
   reg [7:0] empty_this [0:1];
   wire [2:0] turn;
-
   wire king;
-
-
   wire [7:0] pos [0:1];
-  
+  reg [191:0] board_flat;
+
+
+
   board board_setup(
       .clk(clk),
       .rst_n(rst_n),
       .valid_move(valid_move),
-      .board(board_new),
+      .board_flat(board_flat),
       .turn(turn),
       .king(king),
       .pos(pos),
       .empty_it(empty_it),
       .empty_this(empty_this)
   );
+
+  genvar i, j;
+  generate
+      for (i = 0; i < 8; i = i + 1) begin
+          for (j = 0; j < 8; j = j + 1) begin
+              assign board_new[i][j] =
+                  board_flat[((i*8+j)*3) +: 3];
+          end
+      end
+  endgenerate
+
   vga_out hvsync(
     .clk(clk),
     .rst_n(rst_n),
@@ -61,7 +72,7 @@ module tt_um_checkers #(
     .rst_n(rst_n),
     .ui_in(ui_in),
     .pos(pos),
-    .board(board_new),
+    .board(board_flat),
     .valid_move_2(valid_move),
     .prev_pos(empty_it),
     .turn(turn),
