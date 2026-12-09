@@ -67,17 +67,17 @@ integer j;
         board[empty_this[1]][empty_this[0]] = empty;
         if(turn==red) begin
           if((king)||(pos[1] == 0)) begin
-            board[pos[1]][pos[0]] = k_red;
+            board[pos[1][2:0]][pos[0][2:0]] = k_red;
           end else begin
-            board[pos[1]][pos[0]] = red;
+            board[pos[1][2:0]][pos[0][2:0]] = red;
           end 
           turn <= black;
 
         end else if (turn==black) begin
           if((king)||(pos[1]==7)) begin 
-            board[pos[1]][pos[0]] = k_black;
+            board[pos[1][2:0]][pos[0][2:0]] = k_black;
           end else begin
-            board[pos[1]][pos[0]] = black;
+            board[pos[1][2:0]][pos[0][2:0]] = black;
           end 
           turn <= red;
 
