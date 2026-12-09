@@ -45,7 +45,7 @@ module tt_um_checkers #(
   assign pos[1] = pos_flat[15:8];
   assign pos[0] = pos_flat[7:0];
 
-  board board_setup(
+  boards board_setup(
       .clk(clk),
       .rst_n(rst_n),
       .valid_move(valid_move),
