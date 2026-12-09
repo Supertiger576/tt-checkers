@@ -80,7 +80,7 @@ integer j;
           turn <= black;
 
         end else if (turn==black) begin
-          if(((king)&&(pos[1]>=0))||(pos[1]==7))) begin 
+          if(((king)&&(pos[1]>=0))||(pos[1]==7)) begin 
             board[pos[1][2:0]][pos[0][2:0]] <= k_black;
           end else begin
             if (pos[1] >= 0) begin 
