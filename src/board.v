@@ -63,8 +63,8 @@ integer j;
       end
     end else begin
       if (valid_move) begin
-        board[empty_it[1]][empty_it[0]] = empty;
-        board[empty_this[1]][empty_this[0]] = empty;
+        board[empty_it[1][2:0]][empty_it[0][2:0]] = empty;
+        board[empty_this[1][2:0]][empty_this[0][2:0]] = empty;
         if(turn==red) begin
           if((king)||(pos[1] == 0)) begin
             board[pos[1][2:0]][pos[0][2:0]] = k_red;
