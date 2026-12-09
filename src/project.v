@@ -30,8 +30,8 @@ module tt_um_checkers #(
   wire valid_move;
   reg [15:0] empty_it_flat;
   reg [15:0] empty_this_flat;
-  reg [7:0] empty_it [0:1];
-  reg [7:0] empty_this [0:1];
+  wire [7:0] empty_it [0:1];
+  wire [7:0] empty_this [0:1];
   assign empty_it[1] = empty_it_flat[15:8];
   assign empty_it[0] = empty_it_flat[7:0];
   assign empty_this[1] = empty_this_flat[15:8];
