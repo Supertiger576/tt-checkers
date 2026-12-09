@@ -28,7 +28,7 @@ assign empty_it[1] = empty_it_flat[15:8];
 assign empty_it[0] = empty_it_flat[7:0];
 assign empty_this[1] = empty_this_flat[15:8];
 assign empty_this[0] = empty_this_flat[7:0];
-wire [2:0] board [7:0][7:0];
+reg [2:0] board [7:0][7:0];
 
 genvar r, c;
 generate
