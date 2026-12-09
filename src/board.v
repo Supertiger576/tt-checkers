@@ -43,8 +43,8 @@ integer j;
   always@(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
       turn <= black;
-      for (i=0; i<8; i++) begin
-        for (j=0; j<8; j++) begin
+      for (i=0; i<8; i = i + 1) begin
+        for (j=0; j<8; j = j + 1) begin
           if ((i+j) % 2 != 0) begin
             board[i][j] <= empty;
             if ((i!=4)) begin
