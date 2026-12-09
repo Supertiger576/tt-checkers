@@ -1,6 +1,6 @@
 
 
-module board #(
+module boards #(
   parameter [2:0] black = 3'b001, 
   parameter [2:0] k_black = 3'b010, 
   parameter [2:0] red = 3'b011,
