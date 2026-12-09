@@ -32,8 +32,8 @@ reg [2:0] board [7:0][7:0];
 
 genvar r, c;
 generate
-    for (r = 0; r < 8; r = r + 1) begin
-        for (c = 0; c < 8; c = c + 1) begin
+    for (r = 0; r < 8; r = r + 1) begin : gen_r
+        for (c = 0; c < 8; c = c + 1) begin : gen_c
             assign board_flat[((r*8+c)*3) +: 3] = board[r][c];
         end
     end
