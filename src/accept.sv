@@ -5,15 +5,15 @@ module accept #(
   parameter [2:0] k_red = 3'b100, 
   parameter [2:0] empty = 3'b000
 )(
-    input  wire       clk,      // clock
-    input  wire       rst_n,     // reset_n - low to reset
-    input reg [7:0][7:0][2:0] board,
-    input wire [1:0][7:0] pos,
-    input wire [1:0][7:0] new_pos,
-    input reg [2:0] turn, 
-    output reg valid_move,
-    output wire king, 
-    output reg [1:0][7:0] empty_this 
+  input  wire       clk,      // clock
+  input  wire       rst_n,     // reset_n - low to reset
+  input reg [2:0] board [7:0][7:0],
+  input wire [7:0] pos [1:0],
+  input wire [7:0] new_pos [1:0],
+  input reg [2:0] turn, 
+  output reg valid_move,
+  output wire king, 
+  output reg [7:0] empty_this [1:0]
 
 );
 wire signed [8:0] diff0 = (new_pos[0] - pos[0]);
