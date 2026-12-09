@@ -16,7 +16,7 @@ module board #(
     input reg [7:0][0:1] empty_this,
     output reg [2:0] turn,
     input wire king,
-    output reg [2:0][7:0][7:0] board 
+    output reg [7:0][7:0][2:0] board 
 
 
 );
