@@ -26,16 +26,13 @@ module tt_um_checkers #(
   reg [1:0] r;
   reg [1:0] g;
   reg [1:0] b;
-  reg [7:0][7:0][2:0] board_new;  
+  reg [2:0] board_new [7:0][7:0];  
   wire valid_move;
-  reg [1:0][7:0] empty_it;
-  reg [1:0][7:0] empty_this;
+  reg [7:0] empty_it [1:0]; 
+  reg [7:0] empty_this [1:0]; 
   wire [2:0] turn;
-
   wire king;
-
-
-  wire [1:0][7:0] pos;
+  wire [7:0] pos [1:0];
   
   board board_setup(
       .clk(clk),
