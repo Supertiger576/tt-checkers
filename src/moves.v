@@ -3,7 +3,7 @@ module moves #(
     input  wire [7:0] ui_in,    // Dedicated inputs
     input  wire       clk,      // clock
     input  wire       rst_n,     // reset_n - low to reset
-    input wire [2:0] board [7:0][7:0],
+    input wire [191:0] board,
     input wire [2:0] turn,
     output reg [7:0] pos[0:1],
     output reg valid_move_2,
@@ -15,13 +15,22 @@ module moves #(
 );
 reg [7:0] prev_in;
 wire valid_move;
-
+  reg [2:0] board_new [7:0][7:0];  
+genvar i, j;
+generate
+    for (i = 0; i < 8; i = i + 1) begin
+        for (j = 0; j < 8; j = j + 1) begin
+            assign board_new[i][j] =
+                board[((i*8+j)*3) +: 3];
+        end
+    end
+endgenerate
 accept truth(
     .clk(clk),
     .rst_n(rst_n),
     .pos(prev_pos),
     .new_pos(pos),
-    .board(board),
+    .board_flat(board),
     .valid_move(valid_move),
     .king(king),
     .turn(turn),
@@ -37,7 +46,7 @@ always@(posedge clk or negedge rst_n) begin
     prev_pos[1] <= 8'd0;
 
 
-  end else if ((ui_in == 8'd16)&&(board[pos[1]][pos[0]]!=3'b000)) begin
+  end else if ((ui_in == 8'd16)&&(board_new[pos[1]][pos[0]]!=3'b000)) begin
     prev_pos <= pos;
 
     end else begin
