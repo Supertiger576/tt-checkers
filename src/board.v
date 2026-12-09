@@ -66,7 +66,7 @@ integer j;
         if ((empty_it[1] < 8'd8) && (empty_it[0] < 8'd8)) begin 
           board[empty_it[1][2:0]][empty_it[0][2:0]] <= empty;
         end 
-        if ((empty_it[1] < 8'd8) && (empty_it[0] < 8'd8)) begin 
+        if ((empty_this[1] < 8'd8) && (empty_this[0] < 8'd8)) begin 
           board[empty_this[1][2:0]][empty_this[0][2:0]] <= empty;
         end 
         if(turn==red) begin
