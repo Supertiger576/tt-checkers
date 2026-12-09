@@ -26,12 +26,12 @@ module tt_um_checkers #(
   reg [1:0] r;
   reg [1:0] g;
   reg [1:0] b;
-  wire [2:0] board_new [7:0][7:0];  
+  reg [2:0] board_new [7:0][7:0];  
   wire valid_move;
-  wire [15:0] empty_it_flat;
-  wire [15:0] empty_this_flat;
-  wire [7:0] empty_it [0:1];
-  wire [7:0] empty_this [0:1];
+  reg [15:0] empty_it_flat;
+  reg [15:0] empty_this_flat;
+  reg [2:0] empty_it [0:1];
+  reg [2:0] empty_this [0:1];
   assign empty_it[1] = empty_it_flat[15:8];
   assign empty_it[0] = empty_it_flat[7:0];
   assign empty_this[1] = empty_this_flat[15:8];
@@ -39,9 +39,9 @@ module tt_um_checkers #(
   wire [2:0] turn;
   wire king;
   wire [15:0] pos_flat;
-  wire [191:0] board_flat;
+  reg [191:0] board_flat;
 
-  wire [7:0] pos [0:1];
+  reg [2:0] pos [0:1];
   assign pos[1] = pos_flat[15:8];
   assign pos[0] = pos_flat[7:0];
 
