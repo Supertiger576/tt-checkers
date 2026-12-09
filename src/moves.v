@@ -18,8 +18,6 @@ assign pos_flat = {pos[1], pos[0]};
 assign prev_pos_flat = {prev_pos[1], prev_pos[0]};
 reg [7:0] pos [0:1];
 reg [7:0] prev_pos [0:1];
-
-// Pack the unpacked arrays into output vectors
 assign pos_flat = {pos[1], pos[0]};
 assign prev_pos_flat = {prev_pos[1], prev_pos[0]};
 
