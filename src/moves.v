@@ -21,9 +21,8 @@ assign pos_flat[15:8] = pos[1];
 assign pos_flat[7:0]  = pos[0];
 assign prev_pos_flat[15:8] = prev_pos[1];
 assign prev_pos_flat[7:0] = prev_pos[0];
-
 wire valid_move;
-  reg [2:0] board_new [7:0][7:0];  
+    
 genvar i, j;
 generate
     for (i = 0; i < 8; i = i + 1) begin
