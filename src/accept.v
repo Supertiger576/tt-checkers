@@ -46,7 +46,7 @@ module accept #(
 always @(*) begin
     valid_move = 1'b0;
     king = 1'b0;
-    empty_this = 16'd0;
+    empty_this = 16'hFFFF;
   if (((diff0 == 1) || (diff0 == -1))&&(((diff1 == 1) || (diff1 == -1)))) begin
     if((board[new_pos[1]][new_pos[0]] == empty)) begin
       if((turn == black)&&(board[pos[1]][pos[0]] ==black || (board[pos[1]][pos[0]]==k_black))) begin
