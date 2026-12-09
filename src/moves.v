@@ -22,7 +22,7 @@ reg [7:0] pos [0:1];
 reg [7:0] prev_pos [0:1];
 
 wire valid_move;
-  reg [2:0] board_new [7:0][7:0];  
+wire [2:0] board_new [7:0][7:0];  
 genvar i, j;
 generate
     for (i = 0; i < 8; i = i + 1) begin
