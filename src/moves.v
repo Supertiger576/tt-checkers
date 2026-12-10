@@ -1,5 +1,4 @@
-module moves #(
-)(
+module moves (
     input  wire [7:0] ui_in,    // Dedicated inputs
     input  wire       clk,      // clock
     input  wire       rst_n,     // reset_n - low to reset
