@@ -80,13 +80,24 @@ module tt_um_checkers #(
     .king(king),
     .empty_this(empty_this_flat)
     );
+integer x_circle;
+integer y_circle;
+integer x_div;
+integer y_div;
 
 reg signed [2:0] index;
 always @(*) begin
+  
     r  = 2'b01;
     g = 2'b01;
     b  = 2'b01;
-    index = board_new[(pix_y - 40) / 50][(pix_x - 40) / 50];
+    x_circle = (integer'(pix_x) - 32'sd40) % 32'sd50;
+    y_circle = (integer'(pix_y) - 32'sd40) % 32'sd50;
+    x_div = (integer'(pix_x) - 32'sd40) / 32'sd50;
+    y_div = (integer'(pix_y) - 32'sd40) / 32'sd50;
+
+
+    index = board_new[y_div][x_div];
     if (pix_x < H_DISPLAY && pix_y < V_DISPLAY) begin
       if(pix_x>=40&&pix_x<440&&pix_y>=43&&pix_y<440) begin
         r  = 2'b01;
@@ -94,17 +105,20 @@ always @(*) begin
         b  = 2'b01;
       
       if ((pix_x>=80)&
-      (pix_x - 40) % 50 < 3 ||
-      (pix_y - 40) % 50 < 3) begin
+      (x_circle) < 3 ||
+      (y_circle) < 3) begin
           r   = 2'b11;
+          g = 2'b01;
+          b  = 2'b01;
       
       end 
-        if (((pix_x - 40) % 50 - 25) * ((pix_x - 40) % 50 - 25) + ((pix_y - 40) % 50 - 25) *((pix_y - 40) % 50 - 25) <= 225) begin
+        if ((((x_circle-25) * (x_circle-25))) + ((((y_circle-25) * (y_circle-25)))) <= 225) begin
           if((index == black)|| (index == k_black)) begin
             r = 2'b00;
             g = 2'b00;
             b = 2'b00;
-          end else if((index==red)||(index == k_red)) begin
+          end else
+            if((index==red)||(index == k_red)) begin
               r = 2'b11;
               g = 2'b00;
               b = 2'b00;
@@ -113,8 +127,8 @@ always @(*) begin
             b = 2'b10;
           end 
 
-    if ((((pix_x - 40) / 50) == {2'b00, pos[0]}) &&
-        (((pix_y - 40) / 50) == {2'b00, pos[1]})) begin
+    if (((x_div) == {24'b0, pos[0]}) &&
+        (((y_div) == {24'b0, pos[1]}))) begin
         g = 2'b11;
     end
         end 
