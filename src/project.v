@@ -86,22 +86,26 @@ module tt_um_checkers #(
     .king(king),
     .empty_this(empty_this_flat)
     );
-integer x_circle;
-integer y_circle;
-integer x_div;
-integer y_div;
+wire [9:0] x_offset = pix_x - 10'd40;
+wire [9:0] y_offset = pix_y - 10'd40;
 
+wire [9:0] x_div_full = x_offset / 10'd50;
+wire [9:0] y_div_full = y_offset / 10'd50;
+
+wire [9:0] x_circle_full = x_offset % 10'd50;
+wire [9:0] y_circle_full = y_offset % 10'd50;
+
+wire [2:0] x_div = x_div_full[2:0];
+wire [2:0] y_div = y_div_full[2:0];
+
+wire [5:0] x_circle = x_circle_full[5:0];
+wire [5:0] y_circle = y_circle_full[5:0];
 reg signed [2:0] index;
 always @(*) begin
   
     r  = 2'b01;
     g = 2'b01;
     b  = 2'b01;
-    x_circle = (integer'(pix_x) - 32'sd40) % 32'sd50;
-    y_circle = (integer'(pix_y) - 32'sd40) % 32'sd50;
-    x_div = (integer'(pix_x) - 32'sd40) / 32'sd50;
-    y_div = (integer'(pix_y) - 32'sd40) / 32'sd50;
-
 
     index = board_new[y_div][x_div];
     if (pix_x < H_DISPLAY && pix_y < V_DISPLAY) begin
