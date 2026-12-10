@@ -5,7 +5,6 @@ module tt_um_checkers #(
   parameter [2:0] k_black = 3'b010, 
   parameter [2:0] red = 3'b011,
   parameter [2:0] k_red = 3'b100, 
-  parameter [2:0] empty = 3'b000,
   parameter H_DISPLAY       = 640,
   parameter V_DISPLAY       = 480
 
@@ -135,6 +134,9 @@ always @(*) begin
     
 
   assign uo_out = {hsync, b[0], g[0], r[0], vsync, b[1], g[1], r[1]};
+  assign uio_oe = 8'b0;
+  assign uio_out = 8'b0;
+  wire _unused_ok_ = &{uio_in,  ena, empty_it, empty_this};
 
 
 
