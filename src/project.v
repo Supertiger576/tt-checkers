@@ -136,7 +136,7 @@ always @(*) begin
   assign uo_out = {hsync, b[0], g[0], r[0], vsync, b[1], g[1], r[1]};
   assign uio_oe = 8'b0;
   assign uio_out = 8'b0;
-  wire _unused_ok_ = &{uio_in,  ena, empty_it, empty_this};
+  wire _unused_ok_ = &{uio_in,  ena};
 
 
 
