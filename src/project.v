@@ -29,12 +29,6 @@ module tt_um_checkers #(
   wire valid_move;
   wire [15:0] empty_it_flat;
   wire [15:0] empty_this_flat;
-  wire [7:0] empty_it [0:1];
-  wire [7:0] empty_this [0:1];
-  assign empty_it[1] = empty_it_flat[15:8];
-  assign empty_it[0] = empty_it_flat[7:0];
-  assign empty_this[1] = empty_this_flat[15:8];
-  assign empty_this[0] = empty_this_flat[7:0];
   wire [2:0] turn;
   wire king;
   wire [15:0] pos_flat;
@@ -86,28 +80,13 @@ module tt_um_checkers #(
     .king(king),
     .empty_this(empty_this_flat)
     );
-wire [9:0] x_offset = pix_x - 10'd40;
-wire [9:0] y_offset = pix_y - 10'd40;
 
-wire [9:0] x_div_full = x_offset / 10'd50;
-wire [9:0] y_div_full = y_offset / 10'd50;
-
-wire [9:0] x_circle_full = x_offset % 10'd50;
-wire [9:0] y_circle_full = y_offset % 10'd50;
-
-wire [2:0] x_div = x_div_full[2:0];
-wire [2:0] y_div = y_div_full[2:0];
-
-wire [5:0] x_circle = x_circle_full[5:0];
-wire [5:0] y_circle = y_circle_full[5:0];
 reg signed [2:0] index;
 always @(*) begin
-  
     r  = 2'b01;
     g = 2'b01;
     b  = 2'b01;
-
-    index = board_new[y_div][x_div];
+    index = board_new[(pix_y - 40) / 50][(pix_x - 40) / 50];
     if (pix_x < H_DISPLAY && pix_y < V_DISPLAY) begin
       if(pix_x>=40&&pix_x<440&&pix_y>=43&&pix_y<440) begin
         r  = 2'b01;
@@ -115,20 +94,17 @@ always @(*) begin
         b  = 2'b01;
       
       if ((pix_x>=80)&
-      (x_circle) < 3 ||
-      (y_circle) < 3) begin
+      (pix_x - 40) % 50 < 3 ||
+      (pix_y - 40) % 50 < 3) begin
           r   = 2'b11;
-          g = 2'b01;
-          b  = 2'b01;
       
       end 
-        if ((((x_circle-25) * (x_circle-25))) + ((((y_circle-25) * (y_circle-25)))) <= 225) begin
+        if (((pix_x - 40) % 50 - 25) * ((pix_x - 40) % 50 - 25) + ((pix_y - 40) % 50 - 25) *((pix_y - 40) % 50 - 25) <= 225) begin
           if((index == black)|| (index == k_black)) begin
             r = 2'b00;
             g = 2'b00;
             b = 2'b00;
-          end else
-            if((index==red)||(index == k_red)) begin
+          end else if((index==red)||(index == k_red)) begin
               r = 2'b11;
               g = 2'b00;
               b = 2'b00;
@@ -137,8 +113,8 @@ always @(*) begin
             b = 2'b10;
           end 
 
-    if (((x_div) == {24'b0, pos[0]}) &&
-        (((y_div) == {24'b0, pos[1]}))) begin
+    if ((((pix_x - 40) / 50) == {2'b00, pos[0]}) &&
+        (((pix_y - 40) / 50) == {2'b00, pos[1]})) begin
         g = 2'b11;
     end
         end 
